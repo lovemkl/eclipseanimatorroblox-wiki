@@ -29,11 +29,14 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const image = `${siteUrl}/images/hero.webp`;
   return {
     metadataBase: new URL(siteUrl),
+    icons: { icon: "/favicon.ico", apple: "/apple-touch-icon.png" },
+    manifest: "/site.webmanifest",
+    ...(locale !== "en" ? { robots: { index: false, follow: true } } : {}),
     title: { default: "Eclipse Animator Wiki", template: "%s" },
     description: "Fan wiki for Eclipse Animator, the Roblox Studio animation plugin — get it free before paid-only, install and setup, IK animation, Moon Animator comparison and tutorials.",
     openGraph: { type: "website", locale, url: siteUrl, siteName: "Eclipse Animator Wiki", images: [{ url: image }] },
     twitter: { card: "summary_large_image", images: [image] },
-    alternates: { canonical: siteUrl, languages: { en: siteUrl, es: siteUrl + "/es", pt: siteUrl + "/pt", de: siteUrl + "/de", "x-default": siteUrl } },
+    alternates: { canonical: siteUrl, languages: { en: siteUrl, "x-default": siteUrl } },
   };
 }
 

@@ -14,6 +14,12 @@ const withMDX = createMDX({
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: "standalone",
+  async redirects() {
+    return [
+      { source: "/guide/eclipse-animator-roblox-plugin-guide", destination: "/guide/eclipse-animator", permanent: true },
+      { source: "/:locale(es|pt|de)/guide/eclipse-animator-roblox-plugin-guide", destination: "/guide/eclipse-animator", permanent: true },
+    ];
+  },
   outputFileTracingIncludes: {
     "/**": ["./content/**/*"],
   },
