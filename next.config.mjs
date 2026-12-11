@@ -16,7 +16,7 @@ const nextConfig = {
   output: "standalone",
   async redirects() {
     return [
-      { source: "/guide/eclipse-animator-roblox-plugin-guide", destination: "/guide/eclipse-animator", permanent: true },
+      { source: "/guide/eclipse-animator-roblox-plugin-guide", destination: "/guide/eclipse-animator", statusCode: 301 },
       { source: "/:locale(es|pt|de)/guide/eclipse-animator-roblox-plugin-guide", destination: "/guide/eclipse-animator", permanent: true },
     ];
   },
